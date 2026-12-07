@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Antigravity Chrome Bridge</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 300px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .badge.connected { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .badge.disconnected { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .badge.paused { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    input[type="number"] {
+      flex: 1;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    button.secondary { background: #334155; }
+    button.secondary:hover { background: #475569; }
+    button.warn { background: #d97706; }
+    button.warn:hover { background: #b45309; }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+    .logs-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      margin: 10px 0 6px;
+    }
+    .logs {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      max-height: 140px;
+      overflow-y: auto;
+      padding: 6px 8px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+    .log-item { border-bottom: 1px solid #293548; padding: 3px 0; }
+    .log-item:last-child { border-bottom: none; }
+    .time { color: #64748b; margin-right: 4px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">Antigravity Bridge</div>
+    <span id="statusBadge" class="badge disconnected">Disconnected</span>
+  </div>
+
+  <div class="row">
+    <input id="portInput" type="number" min="1024" max="65535" value="9333" />
+    <button id="savePortBtn" class="secondary">Save Port</button>
+  </div>
+
+  <div class="row">
+    <button id="reconnectBtn" style="flex:1;">Reconnect</button>
+    <button id="pauseBtn" class="warn" style="flex:1;">Pause</button>
+  </div>
+
+  <label class="toggle-row">
+    <span>Show AI Cursor on Page</span>
+    <input id="cursorToggle" type="checkbox" checked />
+  </label>
+
+  <div class="logs-title">Recent Activity</div>
+  <div id="logs" class="logs">No activity yet.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
