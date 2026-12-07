@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Chrome Bridge — Control Your Real Chrome with AI</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: #1f2937; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .card {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #f9fafb;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .steps {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .steps h2 {
+      font-size: 20px;
+      margin-bottom: 18px;
+    }
+    ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: #d1d5db;
+      font-size: 15px;
+    }
+    code {
+      background: #030712;
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: #38bdf8;
+    }
+    pre {
+      background: #030712;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #e5e7eb;
+    }
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: #60a5fa; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="pill">Manifest V3 • Zero Dependencies</span>
+      <h1>Antigravity Chrome Bridge</h1>
+      <p class="subtitle">
+        Connect your real Chrome browser to a local WebSocket + HTTP bridge so your AI assistant can inspect tabs, click, fill forms, and show a live visual cursor.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/antigravity-chrome-bridge-extension.zip" download>
+          Download Extension (.zip)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/jahid-dev-analytics/antigravity-chrome-bridge" target="_blank" rel="noopener">
+          View on GitHub
+        </a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Visual AI Cursor</h3>
+        <p>Watch a live animated cursor, click ripple, and action label move across the page whenever the assistant interacts with elements.</p>
+      </div>
+      <div class="card">
+        <h3>Zero npm Dependencies</h3>
+        <p>Pure Node.js WebSocket (RFC 6455) + HTTP server and CLI. Works out of the box with Node 20/24+.</p>
+      </div>
+      <div class="card">
+        <h3>Pause Anytime</h3>
+        <p>One-click Pause/Resume and cursor toggle directly from the Chrome extension popup for full control.</p>
+      </div>
+    </section>
+
+    <section class="steps">
+      <h2>Quick Setup</h2>
+      <ol>
+        <li>Download and extract <code>antigravity-chrome-bridge-extension.zip</code> (or clone the GitHub repo).</li>
+        <li>Open <code>chrome://extensions/</code> in Chrome and enable <strong>Developer mode</strong>.</li>
+        <li>Click <strong>Load unpacked</strong> and select the extracted extension folder.</li>
+        <li>Clone the repo and start the local bridge server:</li>
+      </ol>
+      <pre>git clone https://github.com/jahid-dev-analytics/antigravity-chrome-bridge.git
+cd antigravity-chrome-bridge
+node bridge/server.mjs</pre>
+    </section>
+
+    <footer>
+      Built by <a href="https://github.com/jahid-dev-analytics" target="_blank" rel="noopener">Jahidul Islam</a> • Open Source on GitHub
+    </footer>
+  </div>
+</body>
+</html>
